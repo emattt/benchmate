@@ -46,4 +46,9 @@ Thumbs.db
 # Environment secrets
 .env
 .env.*
-!.env.example
+!.env.examplen
+
+# Angular frontend generated files
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.angular/
