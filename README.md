@@ -2,6 +2,16 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 
+## Backend foundation
+
+The existing `backend/` project uses Java 21, Spring Boot, PostgreSQL and Flyway. Configure `SUPABASE_DB_URL`, `SUPABASE_DB_USERNAME` and `SUPABASE_DB_PASSWORD` as process environment variables; `backend/.env.example` contains non-secret examples. Spring Boot does not automatically load `.env` files. Keep the password in a local secret manager or environment, not in source control.
+
+The supplied local connection target uses the Supabase Session Pooler. Its effective database role and RLS identity propagation are not yet verified; do not use it for user-specific persistence until those decisions are resolved. Live Supabase connections and migrations require separate authorization.
+
+From `backend/`, run `mvn clean test` and `mvn clean package`. The context smoke test disables the database, JPA and Flyway; it does not verify PostgreSQL or migrations. There are no business migrations yet. Future persistence integration tests must use an isolated PostgreSQL instance, not live Supabase.
+
+Authentication, CORS, task APIs and frontend integration are not implemented by this foundation.
+
 ## Storefront dashboard
 
 US-01 uses mock data from `src/app/features/dashboard/dashboard.service.ts`. Dashboard and My Tasks share the task state in `src/app/features/tasks/task.service.ts`; progress and remaining counts use required tasks only. Task changes last for the current browser session and are reset on page reload. Other unfinished workspace routes are placeholders for future stories.
